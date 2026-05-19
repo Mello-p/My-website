@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Amos Professional Photo</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="hero">
+      <nav>
+        <div class="logo">Amos</div>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="index.html#bio">About Me</a></li>
+          <li><a href="index.html#portfolio">Portfolio</a></li>
+          <li><a href="index.html#pitch">Elevator Pitch</a></li>
+          <li><a href="photo.html">Photo</a></li>
+          <li><a href="social.html">Social</a></li>
+        </ul>
+      </nav>
+
+      <div class="hero-content" id="home">
+        <h1>Professional Portrait</h1>
+        <p>See my professional photo and a fun fact that shows personality.</p>
+        <a href="#photo-section" class="btn">View Photo</a>
+      </div>
+    </header>
+
+    <section class="photo-page reveal" id="photo-section">
+      <div class="photo-card">
+        <div class="photo-frame">
+          <img src="Photo.jpeg" alt="Professional Photo of Amos" class="photo-image" />
+        </div>
+
+        <div class="photo-text">
+          <h2>Funny Fact</h2>
+          <p>
+            I do too much joking that even in serious matters I look like a joker. This has made people have difficulty in knowing my next move.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <p>Email: kibetamosmoi@gmail.com</p>
+      <p>GitHub: github.com/Mello-p</p>
+<p>LinkedIn: https://www.linkedin.com/in/amos-kapkomoi-785041336?utm_source=share_via&utm_content=profile&utm_medium=member_android</p>
+      <p>Instagram: __254_mello_</p>
+      <p>TikTok: @craves..tattoo</p>
+      <p>© 2026 Amos Portfolio</p>
+    </footer>
+
+    <a href="#home" class="top-btn">Back to top</a>
+
+    <script>
+      document.addEventListener('DOMContentLoaded', function() {
+        const sections = document.querySelectorAll('.reveal');
+        const topBtn = document.querySelector('.top-btn');
+
+        const observerOptions = {
+          threshold: 0.15
+        };
+
+        const revealObserver = new IntersectionObserver((entries, observer) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, observerOptions);
+
+        sections.forEach(section => revealObserver.observe(section));
+
+        window.addEventListener('scroll', function() {
+          if (window.scrollY > 400) {
+            topBtn.classList.add('show');
+          } else {
+            topBtn.classList.remove('show');
+          }
+        });
+      });
+    </script>
+  </body>
+</html>

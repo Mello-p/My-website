@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Amos Portfolio</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="hero">
+      <nav>
+        <div class="logo">Amos</div>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#bio">About Me</a></li>
+          <li><a href="#portfolio">Portfolio</a></li>
+          <li><a href="#pitch">Elevator Pitch</a></li>
+          <li><a href="photo.html">Photo</a></li>
+          <li><a href="social.html">Social</a></li>
+        </ul>
+      </nav>
+
+      <div class="hero-content" id="home">
+        <h1>Amos Kibet Kapkmoi</h1>
+        <p>Aspiring Graphic Designer & Entrepreneur</p>
+        <a href="#portfolio" class="btn">View Portfolio</a>
+      </div>
+    </header>
+
+    <section class="intro reveal">
+      <h2>Welcome</h2>
+      <p>
+        I am a Mathematics and Computer Science student at Technical University
+        of Mombasa passionate about programming, graphics design, and emerging
+        technologies.
+      </p>
+    </section>
+
+    <section class="cards reveal">
+      <div class="card">
+        <h3>Bio</h3>
+        <p>Learn more about my background, education, and technical skills.</p>
+        <a href="#bio" class="btn-small">Read More</a>
+      </div>
+
+      <div class="card">
+        <h3>Portfolio</h3>
+        <p>Explore projects, presentations, and technical work.</p>
+        <a href="#portfolio" class="btn-small">View Work</a>
+      </div>
+
+      <div class="card">
+        <h3>Elevator Pitch</h3>
+        <p>Professional introduction video coming soon.</p>
+        <a href="#pitch" class="btn-small">Open Page</a>
+      </div>
+    </section>
+
+    <section class="bio reveal" id="bio">
+      <h2>About Me</h2>
+
+      <div class="bio-box">
+        <h3>Who I Am</h3>
+        <p>
+          I am currently pursuing a degree in Mathematics and Computer Science
+          with strong interests in graphic design, entrepreneurship, and
+          technology innovation.
+        </p>
+      </div>
+
+      <div class="bio-box">
+        <h3>Education</h3>
+        <p>
+          Technical University of Mombasa<br />
+          Bachelor of Science Mathematics and Computer Science
+        </p>
+      </div>
+
+      <div class="bio-box">
+        <h3>Technical Skills</h3>
+        <ul>
+          <li>HTML & CSS</li>
+          <li>Python Programming</li>
+          <li>Git & GitHub</li>
+          <li>Tattoo Artistry</li>
+          <li>Object-Oriented Programming</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="portfolio reveal" id="portfolio">
+      <h2>My Portfolio</h2>
+
+      <div class="project">
+        <h3>Team Pitch Video</h3>
+        <p>
+          A collaborative presentation demonstrating teamwork and communication
+          skills.
+        </p>
+        <a href="#" class="btn-small">Watch Video</a>
+      </div>
+
+      <div class="project">
+        <h3>Presentation Slides</h3>
+        <p>Slides used during the team presentation project.</p>
+        <a href="https://docs.google.com/presentation/d/1vJqrv-THJb9WymT5xaNwoNJNt6sCpt7WW_yO-NeNurw/edit?usp=sharing" class="btn-small">View Slides</a>
+      </div>
+
+      <div class="project">
+        <h3>Future Projects</h3>
+        <p>
+          Personal Portfolio Website<br />
+          Graphics Studio<br />
+          Game Development<br />
+          Programming Projects
+        </p>
+      </div>
+    </section>
+
+    <section class="pitch reveal" id="pitch">
+      <h2>Elevator Pitch</h2>
+      <div class="pitch-box">
+        <h3>Video Coming Soon</h3>
+        <p>
+          This section will contain a short professional introduction video
+          presenting my background, skills, and career goals.
+        </p>
+      </div>
+    </section>
+
+    <footer>
+      <p>Email: kibetamosmoi@gmail.com</p>
+      <p>GitHub: github.com/Mello-p</p>
+<p>LinkedIn: https://www.linkedin.com/in/amos-kapkomoi-785041336?utm_source=share_via&utm_content=profile&utm_medium=member_android</p>
+      <p>Instagram: __254_mello_</p>
+      <p>TikTok: @craves..tattoo</p>
+
+      <p>© 2026 Amos Portfolio</p>
+    </footer>
+
+    <a href="#home" class="top-btn">Back to top</a>
+
+    <script>
+      document.addEventListener('DOMContentLoaded', function() {
+        const sections = document.querySelectorAll('.reveal');
+        const topBtn = document.querySelector('.top-btn');
+
+        const observerOptions = {
+          threshold: 0.15
+        };
+
+        const revealObserver = new IntersectionObserver((entries, observer) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, observerOptions);
+
+        sections.forEach(section => revealObserver.observe(section));
+
+        window.addEventListener('scroll', function() {
+          if (window.scrollY > 400) {
+            topBtn.classList.add('show');
+          } else {
+            topBtn.classList.remove('show');
+          }
+        });
+      });
+    </script>
+  </body>
+</html>

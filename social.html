@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Amos Social Links</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="hero">
+      <nav>
+        <div class="logo">Amos</div>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="index.html#bio">About Me</a></li>
+          <li><a href="index.html#portfolio">Portfolio</a></li>
+          <li><a href="index.html#pitch">Elevator Pitch</a></li>
+          <li><a href="photo.html">Photo</a></li>
+          <li><a href="social.html">Social</a></li>
+        </ul>
+      </nav>
+
+      <div class="hero-content" id="home">
+        <h1>Connect with Me</h1>
+        <p>Follow my social pages and contact links for the latest updates.</p>
+        <a href="#social-section" class="btn">View Links</a>
+      </div>
+    </header>
+
+    <section class="social-page reveal" id="social-section">
+      <div class="social-card">
+        <div class="social-box">
+          <h3>LinkedIn</h3>
+          <p>Professional profile and career history.</p>
+          <a href="https://www.linkedin.com/in/amos-kapkomoi-785041336?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" rel="noopener noreferrer" class="btn-small">Visit LinkedIn</a>
+        </div>
+
+        <div class="social-box">
+          <h3>Instagram</h3>
+          <p>Design work, creative ideas, and personal updates.</p>
+          <a href="https://www.instagram.com/__254_mello_/" target="_blank" rel="noopener noreferrer" class="btn-small">Open Instagram</a>
+        </div>
+
+        <div class="social-box">
+          <h3>TikTok</h3>
+          <p>Fun videos, tattoo art, and behind-the-scenes content.</p>
+          <a href="https://www.tiktok.com/@craves..tattoo" target="_blank" rel="noopener noreferrer" class="btn-small">Open TikTok</a>
+        </div>
+
+        <div class="social-box">
+          <h3>Email</h3>
+          <p>Reach out for collaboration, projects, and questions.</p>
+          <a href="mailto:kibetamosmoi@gmail.com" class="btn-small">Send Email</a>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <p>Email: kibetamosmoi@gmail.com</p>
+      <p>GitHub: github.com/Mello-p</p>
+      <p>LinkedIn: https://www.linkedin.com/in/amos-kapkomoi-785041336?utm_source=share_via&utm_content=profile&utm_medium=member_android</p>
+      <p>Instagram: __254_mello_</p>
+      <p>TikTok: @craves..tattoo</p>
+      <p>© 2026 Amos Portfolio</p>
+    </footer>
+
+    <a href="#home" class="top-btn">Back to top</a>
+
+    <script>
+      document.addEventListener('DOMContentLoaded', function() {
+        const sections = document.querySelectorAll('.reveal');
+        const topBtn = document.querySelector('.top-btn');
+
+        const observerOptions = {
+          threshold: 0.15
+        };
+
+        const revealObserver = new IntersectionObserver((entries, observer) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, observerOptions);
+
+        sections.forEach(section => revealObserver.observe(section));
+
+        window.addEventListener('scroll', function() {
+          if (window.scrollY > 400) {
+            topBtn.classList.add('show');
+          } else {
+            topBtn.classList.remove('show');
+          }
+        });
+      });
+    </script>
+  </body>
+</html>
